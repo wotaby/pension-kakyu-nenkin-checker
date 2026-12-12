@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加給年金・振替加算チェッカー（令和8年度）</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>加給年金・振替加算「20年停止＆繰下げ消滅トラップ」チェッカー</h1>
+<p class="badge">参考目安（2026年12月時点・令和8年度改定基準）／全項目手入力で上書き可</p>
+<form id="f" autocomplete="off">
+<fieldset><legend>本人（年金を受給する人）</legend>
+<label>生年月日<input id="selfBirth" type="date"></label>
+<label>厚生年金の加入月数<input id="selfMonths" type="number" inputmode="numeric" min="0"></label>
+<label>中高齢の特例：40歳以降の厚生年金月数（該当者のみ・0で無効）<input id="selfMiddleMonths" type="number" inputmode="numeric" min="0"></label>
+<label>在職中の基本月額（円・老齢厚生年金の月額／0で在職なし）<input id="basicMonthly" type="number" inputmode="numeric" min="0"></label>
+<label>総報酬月額相当額（円）<input id="remunMonthly" type="number" inputmode="numeric" min="0"></label>
+<label>老齢厚生年金の繰下げ月数<input id="deferKousei" type="number" inputmode="numeric" min="0"></label>
+<label>老齢基礎年金の繰下げ月数<input id="deferKiso" type="number" inputmode="numeric" min="0"></label>
+</fieldset>
+<fieldset><legend>配偶者・子</legend>
+<label>配偶者の生年月日（空欄＝配偶者なし）<input id="spouseBirth" type="date"></label>
+<label>配偶者の厚生年金の加入月数<input id="spouseMonths" type="number" inputmode="numeric" min="0"></label>
+<label class="chk"><input id="spouseDisability" type="checkbox"> 配偶者が障害年金を受給</label>
+<label class="chk"><input id="sameHousehold" type="checkbox"> 生計同一</label>
+<label>配偶者の前年収入（円）<input id="spouseRevenue" type="number" inputmode="numeric" min="0"></label>
+<label>配偶者の前年所得（円）<input id="spouseIncome" type="number" inputmode="numeric" min="0"></label>
+<label class="chk"><input id="dropWithin5" type="checkbox"> おおむね5年以内に収入が850万円（所得655.5万円）未満となる見込み</label>
+<label>加給対象の子の人数（18歳年度末まで／障害1・2級は20歳未満）<input id="children" type="number" inputmode="numeric" min="0"></label>
+<label>振替加算を受け取る想定年数<input id="furikaeYears" type="number" inputmode="numeric" min="0"></label>
+</fieldset>
+<button type="button" id="reset">プリセットにリセット</button>
+</form>
+<section id="out" aria-live="polite"></section>
+<section class="links">
+<p><a href="https://note.com/wotaby" target="_blank" rel="noopener">note解説：加給年金を繰下げで消滅させない方法と「20年停止トラップ」</a></p>
+<p><a href="https://www.amazon.co.jp/s?k=%E5%8A%A0%E7%B5%A6%E5%B9%B4%E9%87%91+%E7%B9%B0%E4%B8%8B%E3%81%92+%E5%B9%B4%E9%87%91+%E5%BE%97%E3%81%99%E3%82%8B&tag=henachokoo09-22" target="_blank" rel="noopener sponsored">[PR] Amazonで関連書籍を探す</a></p>
+<p>関連ツール：<a href="../pension-deferral-checker/">年金繰上げ・繰下げ</a> / <a href="../senior-work-pension-checker/">在職老齢年金</a> / <a href="../employment-insurance-older-jobseeker-checker/">65歳以降の失業給付</a></p>
+</section>
+<p class="note">本ツールは概算の参考です（2026年12月時点・令和8年度改定基準）。受給可否・金額は日本年金機構・年金事務所の最新情報で必ずご確認ください。配偶者が65歳未満かどうかは判定基準日（2026-12-11固定）で判定します。</p>
+</main>
+<script src="calc.js"></script><script src="app.js"></script></body></html>
